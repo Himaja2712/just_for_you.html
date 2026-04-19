@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+body {
+    margin: 0;
+    background: #ffeef2;
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+h1 {
+    margin-top: 40px;
+    color: #ff4d6d;
+}
+
+.click-text {
+    color: #ff758f;
+    font-size: 18px;
+    margin-top: 10px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.envelope {
+    width: 260px;
+    height: 160px;
+    background: #ffb3c6;
+    margin: 30px auto;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 80px solid #ff8fab;
+    top: 0;
+    transition: 0.5s;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.message {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.6s;
+    max-width: 320px;
+    margin: auto;
+    color: #333;
+    text-align: left;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.open + .message {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 5s infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-600px) rotate(45deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>I Couldn't Say this properly...</h1>
+<div class="click-text">Click to open 💌</div>
+
+<div class="envelope" onclick="openLetter(this)">
+    <div class="flap"></div>
+</div>
+
+<div class="message">
+Starting off with u could've replied to the text, I have been waiting for hours… hi bacha!
+
+I don’t want to say sorry for how I behaved yesterday in your matter because I was genuinely concerned… where is he, is he fine? I just got worried because last time when you were silent and I reacted in a hasty way, you said you had a fight with your friend and got beat up… I was worried what if something happened like that.
+
+I’m not sorry at all for texting you like that yesterday night. But I am sorry for keeping my phone in airplane mode and for calling back late… I called you with an hour gap, but you didn’t pick.
+
+I even clearly explained why I was doing that over text and you didn’t care about that. I know I was wrong for saying about your boys just as your friends, but even my friends are the same right?
+
+I couldn’t say in the morning when you called because I wanted to speak with you first and then say… you were busy with your cousin’s function so I didn’t want to disturb that.
+
+I don’t know… I just feel a lot about this now. I don’t even want to speak about this over text or call. I just want to settle this in person… can we?
+
+I just happen to have a lot to say. I’m sorry for being this way, but let’s solve this once I get back.
+
+I’m sorry… I only know how to code so I’m just doing this to say how much I care about this… about you.
+
+And I’m not casual about this as you said.
+
+I’m sorry. I know I like you… but I just want to sit down and speak with you regarding some things.
+
+I’m sorry about yesterday and today.
+</div>
+
+<script>
+function openLetter(el){
+    el.classList.toggle("open");
+}
+
+for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
